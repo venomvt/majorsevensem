@@ -18,7 +18,7 @@ const CreateChannelModal = ({ onClose }) => {
 
   const { client, setActiveChannel } = useChatContext();
 
-  // fetch users for member selection
+ 
   useEffect(() => {
     const fetchUsers = async () => {
       if (!client?.user) return;
@@ -49,16 +49,9 @@ const CreateChannelModal = ({ onClose }) => {
     fetchUsers();
   }, [client]);
 
-  // reset the form on open: this is not needed, we just deleted it later in the video
-  // useEffect(() => {
-  //   setChannelName("");
-  //   setDescription("");
-  //   setChannelType("public");
-  //   setError("");
-  //   setSelectedMembers([]);
-  // }, []);
+ 
 
-  // auto-select all users for public channels
+
   useEffect(() => {
     if (channelType === "public") setSelectedMembers(users.map((u) => u.id));
     else setSelectedMembers([]);
@@ -97,15 +90,13 @@ const CreateChannelModal = ({ onClose }) => {
     setError("");
 
     try {
-      // MY COOL CHANNEL !#1 => my-cool-channel-1
+     
       const channelId = channelName
         .toLowerCase()
         .trim()
         .replace(/\s+/g, "-")
         .replace(/[^a-z0-9-_]/g, "")
         .slice(0, 20);
-
-      // prepare the channel data
 
       const channelData = {
         name: channelName.trim(),

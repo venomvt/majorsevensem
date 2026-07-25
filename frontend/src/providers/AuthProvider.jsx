@@ -9,7 +9,7 @@ export default function AuthProvider({ children }) {
   const { getToken } = useAuth();
 
   useEffect(() => {
-    // setup axios interceptor
+  
 
     const interceptor = axiosInstance.interceptors.request.use(
       async (config) => {
@@ -30,7 +30,6 @@ export default function AuthProvider({ children }) {
       }
     );
 
-    // cleanup function to remove the interceptor, this is important to avoid memory leaks
     return () => axiosInstance.interceptors.request.eject(interceptor);
   }, [getToken]);
 
